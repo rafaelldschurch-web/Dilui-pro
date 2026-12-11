@@ -1,0 +1,2 @@
+function dilution(v,r,m){if(!Number.isFinite(v)||v<=0||!Number.isFinite(r)||r<=0||(m==='B'&&r<1))throw Error('Informe volumes e proporções válidos.');let p=v/(r+(m==='A'?1:0));return {p,w:v-p,v}}
+const assert=require('node:assert/strict'); for(const [r,m,p] of [[10,'A',1000/11],[50,'A',1000/51],[10,'B',100],[50,'B',20]]){const d=dilution(1000,r,m);assert.ok(Math.abs(d.p-p)<1e-9);assert.equal(d.p+d.w,1000)} for(const args of [[0,10,'A'],[-1,10,'A'],[1000,0,'A'],[1000,.5,'B'],[NaN,10,'A']])assert.throws(()=>dilution(...args));console.log('9 casos aprovados');
