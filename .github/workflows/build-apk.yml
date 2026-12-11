@@ -17,6 +17,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
+                - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
       - name: Preparar projeto Android
         run: |
           mkdir -p app/src/main/java/br/com/diluipro/app app/src/main/assets app/src/main/res/drawable app/src/main/res/values
